@@ -7,6 +7,8 @@ This repository is the canonical home for Warren Whipple's personal agent skills
 - `brew-upgrade` — Review outdated Homebrew packages as a decision sheet, then run and verify only the approved upgrades.
 - `grill-flow` — Grill the user about a plan in short rounds, with background research to keep them in flow.
 - `mirror-check` — Check or create human-owned MIRROR files for drift and misunderstandings.
+- `to-issues` — Break a spec, plan, or conversation into tracer-bullet issues with blocking edges, then publish them after approval.
+- `to-spec` — Turn a settled conversation into a spec and publish it to the issue tracker.
 - `yt-md` — Capture YouTube transcripts as Markdown with temporary safe-ingestion data.
 
 ## Conventions
