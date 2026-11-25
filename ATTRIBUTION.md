@@ -1,19 +1,15 @@
-# grill-flow
+# Attribution
 
-A grilling interview that keeps the user in flow. The agent asks at most three questions per round, each with a recommended answer, and runs read-only research in the background while the user thinks and answers. The user never waits long for the next round, and each round is better informed than the last.
+These skills are adapted from Matt Pocock's skills, https://github.com/mattpocock/skills, read at commit `d65391149dbb5fe76478e76fa8d5122b2aa5a70e` (`grill-flow` at `abeeaf95660ba9e8b7c753eb38f441ca707a8823`):
 
-This file is for people. Agents load `SKILL.md`, which holds the instructions.
+- `grill-flow`, from `grilling`
+- `to-spec`, from `to-spec`
+- `to-issues`, from `to-tickets`
+- `implement`, `implement-spec`, `tdd`, `retro`, `research`, `writing-for-agents`, and `pr`, from the skills of the same names
+- `spec-review`, from `code-review`
+- `docs/engineering-stack-setup.md`, from `setup-matt-pocock-skills`
 
-## Attribution
-
-`grill-flow` is based on the `grilling` skill by Matt Pocock:
-
-- Source: https://github.com/mattpocock/skills, file `skills/productivity/grilling/SKILL.md`
-- Version read: commit `abeeaf95660ba9e8b7c753eb38f441ca707a8823`
-
-It keeps his design tree and frontier idea, his question format, and some of his wording. It adds the three-question cap, question numbers that run across the whole interview, the research status block, and background research that starts with the first round.
-
-The original is under the MIT license:
+Part of `pr` comes, via Pocock, from Dex Horthy's `show-me` skill, https://github.com/humanlayer/skills, under the same MIT terms, Copyright (c) 2026 HumanLayer.
 
 ```
 MIT License

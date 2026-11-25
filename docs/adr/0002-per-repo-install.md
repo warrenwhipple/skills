@@ -4,7 +4,7 @@ Date: 2026-10-17
 
 ## Status
 
-Accepted. Supersedes the local installation paragraph of [ADR 0001](0001-repo-layout.md).
+Superseded by [ADR 0003](0003-install-by-guide.md). Superseded the local installation paragraph of [ADR 0001](0001-repo-layout.md).
 
 ## Decision
 
