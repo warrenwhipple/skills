@@ -4,20 +4,25 @@ This repository is the canonical home for Warren Whipple's personal agent skills
 
 ## Inventory
 
+The flow stack is the coding skills: `flow-run` and the skills and guides it calls, plus `grill-flow`, `research`, `retro` and `writing-for-agents`. `brew-upgrade`, `mirror-check` and `yt-md` are separate.
+
 - `autonomy-guide` — When to decide alone, when to ask, and which steps wait for the user's permission.
 - `brew-upgrade` — Review outdated Homebrew packages as a decision sheet, then run and verify only the approved upgrades.
 - `flow-run` — Carry one piece of coding work from request to an open pull request, calling the stack's other skills at each stage.
 - `grill-flow` — Grill the user about a plan in short rounds, with background research to keep them in flow.
+- `human-attention-guide` — How to lay out text a person reads: a short summary on top, the detail folded away below.
 - `implement` — Build one piece of work from a spec, an issue or a plain request, with tests, and commit it.
 - `inspection` — Have a fresh agent review a change against what was asked, the repo's standards and correctness.
 - `mirror-check` — Check or create human-owned MIRROR files for drift and misunderstandings.
 - `pr` — Write a pull request body that shows the change, its evidence, and its merge danger.
 - `research` — Research a question in primary sources with a background agent and save cited notes.
-- `retro` — Run a retrospective on a coding session and suggest changes to the agent environment.
+- `retro` — Review a finished session or run and suggest changes to the agent's skills, instructions, checks and tools.
 - `review-loops-guide` — How to tell a review loop that improves a change from one that does not, and when to leave it.
-- `tdd` — Test-driven development at agreed seams, with rules for good tests and mocking.
-- `to-issues` — Break a spec, plan, or conversation into tracer-bullet issues with blocking edges, then publish them after approval.
-- `to-spec` — Turn a settled conversation into a spec and publish it to the issue tracker.
+- `shepherding` — Look after an open pull request until it is ready for the user to merge.
+- `testing-guide` — How to write tests worth keeping, what to mock, and what never to do to make a test pass.
+- `to-issues` — Split a spec, plan or conversation into issues that can each be built and checked alone.
+- `to-spec` — Write a spec from the conversation, the request and the codebase, recording decisions already made.
+- `verification` — Show that a change works by running it and recording what was seen, at one of four levels.
 - `writing-for-agents` — How to write lasting instructions for agents: skills, AGENTS.md and CLAUDE.md, and guides.
 - `yt-md` — Capture YouTube transcripts as Markdown with temporary safe-ingestion data.
 

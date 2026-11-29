@@ -1,168 +1,70 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: Write a pull request body that shows the change, the evidence that it works, and the danger of merging it. Use when writing or updating a pull request, or when the user, a brief or another skill asks for one.
 ---
 
 # pr
 
-Use this template for writing the PR body:
+Write the pull request body from the template below. Where the project or the user has conventions for pull requests, such as an authorship line or required sections, those come first; fit the template around them.
+
+Use the `human-attention-guide` skill for the layout. Without it: a short summary for the person on top, and the detail below in collapsed sections that are not nested.
 
 ```markdown
+<a warning, only if one is needed>
+
 ## Summary
 
-<diagram, diff-sketch, or tree>
+<one to three sentences, then a diagram, diff sketch or tree>
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+**Verification:** <checks only | ran it | independent | user-run>
 
-## Merge Danger
+- **Before:** <screenshot, output or failing test run>
+  **After:** <screenshot, output or passing test run>
 
-**Door:** <one-way or two-way>
+## Merge danger
 
-<optional: description>
+**Reversible:** <yes or no, and how to undo it>
 
-**Blast Radius:** <one-word description>
+**Reach:** <what else this could affect>
 
-<optional: potential ramifications of merge>
+<collapsed section: Open findings, if any>
+
+<collapsed section: Trail, if the run kept one>
 ```
 
-## Sections
+Add no introduction, and keep prose brief. Use the project's own words for things, from its glossary if it has one.
 
-Where the project or the user has its own conventions for PR bodies, such as an authorship line or required sections, those come first; fit this template around them.
+## The warning
 
-Add no introductory prose and keep prose brief. Use the user's domain language, from the project's glossary if it has one.
+If review ended with a finding still open on code that touches sign-in, payments or loss of data, say so in one line at the very top.
 
-### Summary
+## Summary
 
-Pick the smallest view that makes the key point clear.
+Say what the change does, then show it. Pick the smallest picture that makes the main point clear: pseudocode, a call tree, a component tree, a file tree, a diagram, or a diff sketch. When you need a shape to copy, read [`references/visuals.md`](references/visuals.md).
 
-- Show logic or an algorithm as pseudocode:
+## Evidence
 
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
+State the level of verification the change reached. If it is lower than the level asked for, say which was asked for and why it was not reached.
 
-- Show runtime control flow as a call tree:
+Show before and after.
 
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
+- For a visual change, a screenshot is the best evidence.
+- Otherwise show something that was run: command output, a request and its response, the test that failed before and passes now.
 
-- Show UI structure as a component tree, including state and module boundaries that matter:
+Show what was really seen. If nothing was run, say so in plain words.
 
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
+## Merge danger
 
-- Show file responsibility or a broad refactor as a shallow file tree:
+Say whether merging can be undone, and how. A merge is irreversible when it cannot be put back the way it was: it deletes data, runs a migration that cannot be rolled back, publishes something, or changes what other people's work depends on.
 
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
+Say what else the change could affect: a layout that shifts, a consumer of an interface, behaviour on a phone.
 
-- Show component interaction, control flow, or data flow with Mermaid:
+## Open findings and the trail
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
+List findings from review that are still open, each with the reason it was left. If the branch has a `TRAIL.md` at its root, the list of the work's major decisions, copy its items in. Each goes in its own collapsed section.
 
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
+## Opening it
 
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
-
-### Evidence
-
-Concrete evidence that the change works. Show a before and after.
-
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
-
-### Merge Danger
-
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
-
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+If you were asked to open the pull request as well as write it, push the branch and open it against the base branch the user or brief named, or the repository's default. Merging is the user's step.

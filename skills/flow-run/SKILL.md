@@ -12,7 +12,7 @@ Each stage names its skill. If that skill is not installed, do the stage by your
 ## Starting
 
 1. **Use the `autonomy-guide` skill.** It says when to decide alone and which steps wait for the user, and the whole run follows it.
-2. **Check whether the run is being resumed.** If the branch has a `TRAIL.md`, read it, with any spec and issue files beside it, and carry on from where the work stopped.
+2. **Check whether the run is being resumed.** If the branch has a `TRAIL.md`, read it, with any spec and issue files in `.flow-run/`, and carry on from where the work stopped.
 3. **Settle the kind of run.** It is autonomous unless the user said hands-on. One exception: in an empty repository the run is hands-on unless the user asked for autonomous, because more is undecided at the start of a project than at any later time. A run started by a brief (the instructions one agent gives another for a job) is autonomous in either case, since no user is in the session.
 4. **Choose how much planning the work gets:**
    - **No spec:** one pass, no open decision, nothing risky. Go straight to building.
@@ -29,7 +29,7 @@ Each stage names its skill. If that skill is not installed, do the stage by your
 - In a hands-on run with decisions still open, offer a grilling session with the `grill-flow` skill.
 - Write the spec with the `to-spec` skill.
 - For "spec and issues", split it with the `to-issues` skill. Whether the work lands as more than one pull request is decided here, once. The default is one.
-- Keep the spec and issues as files on the run's branch unless the user or the repository uses an issue tracker for them. A file needs no setup, and other agents read it by path.
+- Keep the spec and issues as files in `.flow-run/` on the run's branch unless the user or the repository uses an issue tracker for them. A file needs no setup, and other agents read it by path.
 
 **Building.** Use the `implement` skill.
 
@@ -51,8 +51,8 @@ Use the `review-loops-guide` skill to decide when to stop going round. Without i
 
 **Landing.** Write the pull request with the `pr` skill.
 
-- The body states the verification level reached.
-- Copy the trail into the body, in one collapsed section below the summary. Remove `TRAIL.md` and the spec and issue files this run created in the same commit, so they do not reach the main branch. Markers after this point go into the pull request body.
+- The body states the verification level reached. Use the `human-attention-guide` skill for its layout.
+- Copy the trail into the body, in one collapsed section below the summary. Remove `TRAIL.md` and the `.flow-run/` folder in the same commit, so they do not reach the main branch. Markers after this point go into the pull request body.
 
 **Shepherding.** Use the `shepherding` skill. The outcome: the pull request's checks pass, review comments are answered, and it is ready for the user. Only the user merges.
 

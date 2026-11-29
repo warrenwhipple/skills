@@ -1,6 +1,6 @@
 # Setting up a project for the engineering stack
 
-A one-time guide for preparing a project repo to use this repo's engineering skills: `to-spec`, `to-issues`, `implement`, `tdd`, `inspection`, `pr`, `research`, `retro`, and `writing-for-agents`, usually after a `grill-flow` session.
+A one-time guide for preparing a project repo to use this repo's engineering skills: `to-spec`, `to-issues`, `flow-run` and the skills it calls, usually after a `grill-flow` session.
 
 The skills assume no issue tracker, labels, or file layout. They use what is clear from context or the user's instructions, and ask otherwise. Setup writes those answers into the project once, so the skills find them in context and stop asking.
 
@@ -20,7 +20,7 @@ Read whatever exists in the target project; don't assume:
 
 Follow [installing-skills.md](installing-skills.md), per repo or at the user level.
 
-The engineering skills are `to-spec`, `to-issues`, `implement`, `tdd`, `inspection`, `pr`, `research`, `retro`, `writing-for-agents`, and `grill-flow`. Install only the ones you will use. If a run will hand work to separate worker agents, install the skills where those workers can see them.
+The engineering skills are the flow stack listed in this repo's `AGENTS.md`. Install them together: `flow-run` and the other skills call each other by name. If a run will hand work to separate worker agents, install the skills where those workers can see them.
 
 ## 3. Choose the issue tracker
 

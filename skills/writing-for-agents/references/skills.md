@@ -50,7 +50,7 @@ A skill can count on its own folder and on other installed skills, and on nothin
 
 ## Calling another skill
 
-When a skill needs another skill, name it in the step that uses it: "Use the `tdd` skill for this step." A general mention at the top is forgotten by the time the step arrives.
+When a skill needs another skill, name it in the step that uses it: "Use the `testing-guide` skill for this step." A general mention at the top is forgotten by the time the step arrives.
 
 ## Checks after a change
 

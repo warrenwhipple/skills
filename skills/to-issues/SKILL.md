@@ -1,114 +1,52 @@
 ---
 name: to-issues
-description: Break a spec, plan, or the current conversation into tracer-bullet issues, each declaring the issues that block it, and publish them to the issue tracker after the user approves the breakdown.
-disable-model-invocation: true
+description: Split a spec, a plan or a conversation into issues that can each be built and checked alone, with the order they depend on. Use when the user, a brief or another skill asks to split work into issues.
 ---
 
 # to-issues
 
-Break a spec, plan, or conversation into a set of **issues**: tracer-bullet vertical slices, each declaring the issues that **block** it.
+Split the work into issues. Each issue is a **vertical slice**: a narrow piece that goes through every layer it needs (data, logic, interface, tests) and can be shown working by itself. Each issue names the issues that must be finished before it can start.
 
-## Issue tracker and labels
+Reason for slicing this way: a slice that works alone can be verified alone, and an agent given one issue does not need the others in its context.
 
-If the issue tracker and its triage labels are clear from context or from the user's instructions, use those. If not, ask the user before publishing.
+## Gather
 
-Apply labels only when the user's instructions call for them. Do not add a label that marks an issue as ready for an agent unless the user asks for it.
+Work from what is already in context. If you were given a reference, such as a spec path or an issue number, read it in full with its comments. Read the code the work touches, if you have not, and use the terms in the repository's glossary where it has one.
 
-## Process
+Look for a change to the existing code that would make the new work easier, and make that the first issue.
 
-### 1. Gather context
+## Draft the slices
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL), fetch it and read its full body and comments.
+- Each slice is a complete path through the layers, and something can be seen or checked when it is done. A slice with no answer to "what can be seen?" is a layer, not a slice; rework it.
+- Each slice fits in one agent's context.
+- Choose fewer, meaningful slices over many tiny ones. If the whole change fits in one agent's context, say so and do not split.
+- Give each slice the issues that block it. A slice with none can start at once.
 
-### 2. Explore the codebase (optional)
+**A change that cannot be sliced.** Some mechanical changes, such as renaming a column or retyping a shared symbol, break every caller at once, so no slice of them works alone. Sequence these in three stages. First add the new form beside the old, so nothing breaks. Then move callers over in batches, one issue per batch, each blocked by the first. Last, remove the old form, in an issue blocked by every batch.
 
-If you have not already explored the codebase, do so to understand the current state of the code. If the repo already has a glossary or architecture decision records (ADRs), use the glossary's terms in issue titles and descriptions, and respect any ADR in the area you're touching. Do not create either.
+## Check the breakdown
 
-Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
+List the issues, each with its title, what blocks it, and what can be seen when it is done.
 
-### 3. Draft vertical slices
+- In a hands-on run, show the list to the user and ask whether the size and the order are right. Change it until they agree, then write the issues.
+- In an autonomous run, write the issues, and leave a trail marker with the list if the run keeps a trail.
 
-Break the work into **tracer bullet** issues.
+## Write the issues
 
-<vertical-slice-rules>
+Write them in order, blockers first, so each can refer to the ones before it.
 
-- Each slice cuts a narrow but COMPLETE path through every layer (schema, API, UI, tests): vertical, NOT a horizontal slice of one layer
-- A completed slice is demoable or verifiable on its own
-- Each slice is sized to fit in a single fresh context window
-- Any prefactoring should be done first
-- Prefer fewer, meaningful slices to many atomic ones. If the whole change fits in one context window, say so and suggest skipping the split.
+- **As files**, which is the default: one file per issue in `.flow-run/issues/`, beside the spec if there is one, named `<NN>-<slug>.md` and numbered from `01`.
+- **In an issue tracker**, when the user, the brief or the repository's instructions name one: one issue per slice. Use the tracker's own blocking link where it has one, and check the installed command-line tool's help for it before assuming it is missing. Otherwise list the blockers in the body. If the source was an issue, make each new one its child where the tracker allows, and leave the parent unchanged.
 
-</vertical-slice-rules>
+Creating issues in a tracker gives other people something to look at. Do it when the user asked for it or the repository's instructions say issues go there.
 
-Give each issue its **blocking edges**: the other issues that must complete before it can start. An issue with no blockers can start immediately.
+If the tracker uses a label that tells agents an issue is ready to build, add it only when the user asks.
 
-**Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don't force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own issue blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in an issue blocked by every migrate batch. When even the batches can't stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify issue; green is promised only there.
+Each issue has:
 
-### 4. Quiz the user
+- **What to build:** the behaviour this issue makes work, as the user of the software meets it.
+- **Shown by:** what can be seen or checked when it is done.
+- **Done when:** a short checklist.
+- **Blocked by:** the issues that must finish first, or "nothing". Leave this out where the tracker's own links carry it.
 
-Present the proposed breakdown as a numbered list. For each issue, show:
-
-- **Title**: short descriptive name
-- **Blocked by**: which other issues (if any) must complete first
-- **Demo**: what the user can see or check when this issue is done; behavior, not a layer
-
-An issue with no answer for **Demo** is a horizontal slice; rework it before presenting.
-
-Ask the user:
-
-- Does the granularity feel right? (too coarse / too fine)
-- Are the blocking edges correct: does each issue only depend on issues that genuinely gate it?
-- Should any issues be merged or split further?
-
-Iterate until the user approves the breakdown. Publish nothing before approval.
-
-### 5. Publish the issues
-
-Publish the approved issues in dependency order, blockers first, so each issue's blocking edges can reference real identifiers.
-
-- **An issue tracker (GitHub Issues, GitLab, Linear, and so on):** publish one issue per slice. Use the tracker's native blocking relationship where it has one; otherwise add a "Blocked by" section to the issue body. GitHub Issues has native blocking ("blocked by") and sub-issues; check the installed `gh` for the flags instead of assuming they are missing. If the source was an existing issue, make each new issue its child or sub-issue where the tracker supports that; otherwise reference the parent in the body.
-- **Local files:** use the folder the user gives. If they give none, ask; suggest a folder per feature, beside the spec if there is one. Write one file per issue, never a single combined file, named `<NN>-<slug>.md` and numbered from `01` in dependency order, using the local template below.
-
-Do NOT close or modify any parent issue.
-
-<issue-template>
-
-## Parent
-
-A reference to the parent issue (if the source was an existing issue; otherwise omit this section).
-
-## What to build
-
-The end-to-end behavior this issue makes work, from the user's perspective, not a layer-by-layer implementation list.
-
-## Demo
-
-What the user can see or check when this issue is done.
-
-## Acceptance criteria
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-
-## Blocked by
-
-- A reference to each blocking issue, or "None (can start immediately)". Omit this section when blockers were set as native links.
-
-</issue-template>
-
-<local-issue-template>
-
-# <NN>: <Issue title>
-
-**What to build:** the end-to-end behavior this issue makes work, from the user's perspective.
-
-**Demo:** what the user can see or check when this issue is done.
-
-**Blocked by:** the numbers and titles of the issues that gate this one, or "None (can start immediately)".
-
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
-
-</local-issue-template>
-
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Leave out file paths and code, which go out of date as soon as building starts, except a snippet that states a decision more exactly than prose can.

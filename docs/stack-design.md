@@ -2,7 +2,7 @@
 
 Date: 2026-11-29
 
-Status: draft for Warren's review. No skill has been changed to match it yet.
+Status: version one of the skills is written to match this document. No real run has tested it yet.
 
 This document records the design decisions for version one of the flow stack, the coding skill stack in this repository, and the reason behind each. The decisions were settled in a question-and-answer session after a survey of twelve published skill stacks. The skills are written from this document, so a skill that disagrees with it is wrong or this document is out of date.
 
@@ -26,7 +26,7 @@ Reason: a fixed pipeline fights the user who wants only one stage, such as inspe
 | Stage | Skills |
 |---|---|
 | The whole run | `flow-run`, which chains the others |
-| Planning | `grill-flow`, a spec skill, a splitting skill |
+| Planning | `grill-flow`, `to-spec`, `to-issues` |
 | Building | `implement` |
 | Checking | `verification`, `inspection` |
 | Landing | `pr`, `shepherding` |
@@ -41,7 +41,7 @@ A **guide** is a small skill that holds reference material several skills need. 
 
 Each guide is packaged as a skill because a skill can count only on its own folder and on other installed skills: someone may install the stack at the user level, on a machine without this repository. Reference material that one skill alone needs stays in that skill's `references/` folder. This is a first choice, to be looked at again if the guides are not being called when they should be.
 
-`implement-spec` is removed, and `flow-run` does its job. `spec-review` has become `inspection`. `tdd` is removed once the testing guide exists. `brew-upgrade`, `mirror-check` and `yt-md` stay in the repository and are not part of the stack.
+`implement-spec` is removed, and `flow-run` does its job. `spec-review` has become `inspection`, and `tdd` has become `testing-guide`. The four guides are `autonomy-guide`, `testing-guide`, `review-loops-guide` and `human-attention-guide`. `brew-upgrade`, `mirror-check` and `yt-md` stay in the repository and are not part of the stack.
 
 The skill names in the table are the current ones and are not settled. The vocabulary work is not constrained by them, and any skill may be renamed after it.
 
@@ -131,7 +131,7 @@ The run skill states the choice in those words. The stack does not call these si
 
 Grilling is offered only when decisions are open, and only in a hands-on run. An autonomous run that is unsure which to choose takes the heavier one.
 
-**Specs and issues default to files on the run's branch, removed before merge.** No issue tracker is assumed. Reason: a file needs no setup, workers read it by path, and throwaway repositories should not fill a tracker.
+**Specs and issues default to files in `.flow-run/` on the run's branch, removed when the pull request opens.** No issue tracker is assumed. Reason: a file needs no setup, workers read it by path, and throwaway repositories should not fill a tracker.
 
 ## Testing
 
@@ -213,7 +213,7 @@ Agents benefit from a great deal of detail. A person facing the same detail sees
 
 Collapsed sections are not nested. The trail in a pull request is one such section.
 
-The default notation for a collapsed section, and the guide's name, are open items. Each platform folds text in its own way, and one repository Warren works in has its own convention.
+The guide is `human-attention-guide`. Each platform folds text in its own way, so the guide names the notation for each and puts a repository's own convention first.
 
 ## Prototypes
 
@@ -271,6 +271,6 @@ Orchestration needs more design. The glossary sets which words the stack uses be
 
 - **Vocabulary.** The first pass is in `GLOSSARY.md`. It is adjusted as each skill is written.
 - **Orchestration.** How the stack's terms and worker handling sit beside Orca's, and whether the provisional rules for worker questions hold up in real runs. A later project explores model and effort choices for delegated work, and which model orchestrates best.
-- **Guides.** Whether guides packaged as small skills are called reliably in real runs, and the notation for collapsed sections.
-- **The testing guide.** Written after a fresh look at the research.
+- **Guides.** Whether guides packaged as small skills are called reliably in real runs.
+- **A first real run.** Every skill was read cold by a fresh agent, and none has been used on real work.
 - **Install.** Skills install at the user level for now. The install guide should check that Orca's skills are present for each harness.
