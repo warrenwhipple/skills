@@ -4,6 +4,7 @@ This repository is the canonical home for Warren Whipple's personal agent skills
 
 ## Inventory
 
+- `autonomy-guide` — When to decide alone, when to ask, and which steps wait for the user's permission.
 - `brew-upgrade` — Review outdated Homebrew packages as a decision sheet, then run and verify only the approved upgrades.
 - `grill-flow` — Grill the user about a plan in short rounds, with background research to keep them in flow.
 - `implement` — Build one spec or issue in the current session, test-first, then review and commit.

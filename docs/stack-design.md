@@ -32,7 +32,7 @@ Reason: a fixed pipeline fights the user who wants only one stage, such as inspe
 | Landing | `pr`, a shepherding skill |
 | Support | `research`, `writing-for-agents`, `retro` |
 
-A **guide** is a small skill that holds reference material several skills need. Other skills call it by name. The four guides are:
+A **guide** is a small skill that holds reference material several skills need. Other skills call it by name, and its skill name ends in `-guide`, as in `autonomy-guide`. The four guides are:
 
 - **Autonomy:** when to keep going, when to ask, and what counts as irreversible.
 - **Testing:** how to write tests worth keeping.
@@ -55,7 +55,7 @@ Reason: a user-only skill cannot be called by the run skill or preloaded into a 
 
 ## Autonomy
 
-This section is the source for the autonomy guide. It applies to every kind of work: an empty repository, a new feature, or a change to old code.
+This section is the source for the autonomy guide, the `autonomy-guide` skill. It applies to every kind of work: an empty repository, a new feature, or a change to old code.
 
 **A run is either autonomous or hands-on. Autonomous is the default.**
 
