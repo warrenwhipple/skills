@@ -1,13 +1,13 @@
-# Coding skill stack
+# Flow stack
 
-The words the coding skill stack uses for its own concepts. Skills and guides use these words and do not repeat the definitions.
+The flow stack is the coding skill stack in this repository. Its name comes from its aim: keep the user in flow by bringing them only the decisions that need them. These are the words the stack uses for its own concepts. Skills and guides use these words and do not repeat the definitions.
 
 Status: first pass, in progress.
 
 ## Language
 
 **Run**:
-One piece of work carried from the user's request to an open pull request. A run has one branch and one **Trail**.
+One piece of work carried from the user's request to an open pull request. A run has one branch and one **Trail**. Its full name is a flow run, after the `flow-run` skill that carries it; plain "run" is the everyday word.
 _Avoid_: session, task, job
 
 **Autonomous run**:

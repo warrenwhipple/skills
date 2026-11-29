@@ -6,6 +6,7 @@ This repository is the canonical home for Warren Whipple's personal agent skills
 
 - `autonomy-guide` — When to decide alone, when to ask, and which steps wait for the user's permission.
 - `brew-upgrade` — Review outdated Homebrew packages as a decision sheet, then run and verify only the approved upgrades.
+- `flow-run` — Carry one piece of coding work from request to an open pull request, calling the stack's other skills at each stage.
 - `grill-flow` — Grill the user about a plan in short rounds, with background research to keep them in flow.
 - `implement` — Build one spec or issue in the current session, test-first, then review and commit.
 - `implement-spec` — Build a whole spec from its issues in parallel on one integration branch.

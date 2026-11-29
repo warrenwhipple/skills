@@ -1,10 +1,10 @@
-# Coding skill stack design
+# Flow stack design
 
 Date: 2026-11-29
 
 Status: draft for Warren's review. No skill has been changed to match it yet.
 
-This document records the design decisions for version one of the coding skill stack, and the reason behind each. The decisions were settled in a question-and-answer session after a survey of twelve published skill stacks. The skills are written from this document, so a skill that disagrees with it is wrong or this document is out of date.
+This document records the design decisions for version one of the flow stack, the coding skill stack in this repository, and the reason behind each. The decisions were settled in a question-and-answer session after a survey of twelve published skill stacks. The skills are written from this document, so a skill that disagrees with it is wrong or this document is out of date.
 
 Terms follow [`GLOSSARY.md`](../GLOSSARY.md). Skill names here are working ones.
 
@@ -17,7 +17,7 @@ Terms follow [`GLOSSARY.md`](../GLOSSARY.md). Skill names here are working ones.
 
 ## Shape
 
-**The stack is a set of independent skills plus one thin run skill.** Each independent skill works alone and takes whatever input it is given: a conversation, a spec, or an issue. The run skill holds the order of the stages and knows whether the run is autonomous or hands-on. No other skill assumes another ran before it.
+**The stack is a set of independent skills plus one thin run skill, `flow-run`.** Each independent skill works alone and takes whatever input it is given: a conversation, a spec, or an issue. The run skill holds the order of the stages and knows whether the run is autonomous or hands-on. No other skill assumes another ran before it.
 
 Reason: a fixed pipeline fights the user who wants only one stage, such as inspection alone or implementation without a spec.
 
@@ -25,11 +25,11 @@ Reason: a fixed pipeline fights the user who wants only one stage, such as inspe
 
 | Stage | Skills |
 |---|---|
-| The whole run | the run skill, which chains the others |
+| The whole run | `flow-run`, which chains the others |
 | Planning | `grill-flow`, a spec skill, a splitting skill |
 | Building | `implement` |
-| Checking | a verification skill, an inspection skill |
-| Landing | `pr`, a shepherding skill |
+| Checking | `verification`, `inspection` |
+| Landing | `pr`, `shepherding` |
 | Support | `research`, `writing-for-agents`, `retro` |
 
 A **guide** is a small skill that holds reference material several skills need. Other skills call it by name, and its skill name ends in `-guide`, as in `autonomy-guide`. The four guides are:
@@ -49,9 +49,9 @@ The stack's skills avoid the names of skills that ship with Claude Code, such as
 
 ## Who may invoke a skill
 
-**The independent skills are invocable by agents. The run skill and `retro` are user-only.**
+**Every skill in the stack is invocable by agents except `retro`, which is user-only.** That includes the run skill, because a run may be started by a brief from a higher-level agent.
 
-Reason: a user-only skill cannot be called by the run skill or preloaded into a worker. Claude Code has no setting that means "only when explicitly told". Each independent skill's description therefore says to use it only when the user or the run skill asks.
+Reason: a user-only skill cannot be called by the run skill or loaded by a worker. Claude Code has no setting that means "only when explicitly told". Each skill's description therefore says to use it only when the user, a brief or the run skill asks.
 
 ## Autonomy
 
