@@ -77,7 +77,7 @@ A step is irreversible when it cannot be put back the way it was: it deletes dat
 _Avoid_: one-way door, two-way door, destructive
 
 **Guide**:
-A reference document that several skills point to and that is never invoked. Always name it with its subject: "the autonomy guide".
+A small skill that holds reference material several skills need. Other skills call it by name, and it has no steps of its own. Always name it with its subject: "the autonomy guide". Reference material that one skill alone needs is not a guide; it lives in that skill's `references/` folder.
 
 When it does not matter whether an agent is a **Worker** or a **Subagent**, name it by its job: implementer, reviewer.
 

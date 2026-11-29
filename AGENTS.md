@@ -16,7 +16,7 @@ This repository is the canonical home for Warren Whipple's personal agent skills
 - `tdd` — Test-driven development at agreed seams, with rules for good tests and mocking.
 - `to-issues` — Break a spec, plan, or conversation into tracer-bullet issues with blocking edges, then publish them after approval.
 - `to-spec` — Turn a settled conversation into a spec and publish it to the issue tracker.
-- `writing-for-agents` — Style guide for skills, AGENTS.md, and other documents agents read.
+- `writing-for-agents` — How to write lasting instructions for agents: skills, AGENTS.md and CLAUDE.md, and guides.
 - `yt-md` — Capture YouTube transcripts as Markdown with temporary safe-ingestion data.
 
 ## Conventions
@@ -24,13 +24,14 @@ This repository is the canonical home for Warren Whipple's personal agent skills
 - Keep skills directly under `skills/<name>/`; do not add category subfolders.
 - Use the core Agent Skills structure: `SKILL.md` plus optional `scripts/`, `references/`, and `assets/`; allow only the harness metadata documented below as an exception.
 - Keep `name` equal to the kebab-case folder name.
-- Make `description` say what the skill does and when it should trigger, within about 1024 bytes.
-- Keep each `SKILL.md` body below 500 lines; move overflow into `references/`.
-- See [`docs/manual-only-skills.md`](docs/manual-only-skills.md) when a skill must load only after explicit human invocation; it documents the supported harness metadata.
+- Make `description` say what the skill is for and when to use it, main use first, within the 1,024 characters the specification allows.
+- Keep in `SKILL.md` what every use of the skill needs; move what only some uses need into `references/`.
+- Follow the `writing-for-agents` skill when writing or editing a skill or this file.
+- Leave skills open for agents to invoke. See [`docs/manual-only-skills.md`](docs/manual-only-skills.md) for the few that should run only when the user asks.
 
 ## Installation
 
 - Install skills per project repo or at the user level, following [`docs/installing-skills.md`](docs/installing-skills.md). See [ADR 0003](docs/adr/0003-install-by-guide.md).
 - Keep docs and skills free of machine-specific paths and local folder layouts.
-- This repo's committed `.agents/skills -> ../skills` link exposes its own skills while working here.
+- This repo's committed `.agents/skills -> ../skills` and `.claude/skills -> ../skills` links expose its own skills while working here: Codex reads the first, Claude Code the second.
 - Cowork and ChatGPT Work require cloud/plugin packaging. That packaging is deferred.

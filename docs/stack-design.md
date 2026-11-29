@@ -32,14 +32,14 @@ Reason: a fixed pipeline fights the user who wants only one stage, such as inspe
 | Landing | `pr`, a shepherding skill |
 | Support | `research`, `writing-for-agents`, `retro` |
 
-A **guide** is a reference document that several skills point to. It is not invoked directly. The four guides are:
+A **guide** is a small skill that holds reference material several skills need. Other skills call it by name. The four guides are:
 
 - **Autonomy:** when to keep going, when to ask, and what counts as irreversible.
 - **Testing:** how to write tests worth keeping.
 - **Review loops:** how to tell a useful loop from a useless one.
 - **Writing for human attention:** a short summary on top, with the detail folded away below.
 
-How a guide is packaged so that several installed skills can reach it is an open item.
+Each guide is packaged as a skill because a skill can count only on its own folder and on other installed skills: someone may install the stack at the user level, on a machine without this repository. Reference material that one skill alone needs stays in that skill's `references/` folder. This is a first choice, to be looked at again if the guides are not being called when they should be.
 
 `tdd` and `implement-spec` are removed. `spec-review` becomes the inspection skill. `brew-upgrade`, `mirror-check` and `yt-md` stay in the repository and are not part of the stack.
 
@@ -135,7 +135,7 @@ Grilling is offered only when decisions are open, and only in a hands-on run. An
 
 ## Testing
 
-**A testing guide replaces the `tdd` skill.** Writing the test first is allowed and not required. Where the guide lives, and how `implement` points to it, is decided when those are written.
+**A testing guide replaces the `tdd` skill.** Writing the test first is allowed and not required. The guide is a small skill, and `implement` calls it by name.
 
 The guide is written after a fresh look at the testing research. The published evidence does not show that test-first helps agents, and it may change, so the detail stays in the research notes and the guide carries only light reasons.
 
@@ -271,7 +271,6 @@ Orchestration needs more design. The glossary sets which words the stack uses be
 
 - **Vocabulary.** The first pass is in `GLOSSARY.md`. It is adjusted as each skill is written.
 - **Orchestration.** How the stack's terms and worker handling sit beside Orca's, and whether the provisional rules for worker questions hold up in real runs. A later project explores model and effort choices for delegated work, and which model orchestrates best.
-- **Guides.** How a guide is packaged for several installed skills, and the notation for collapsed sections.
+- **Guides.** Whether guides packaged as small skills are called reliably in real runs, and the notation for collapsed sections.
 - **The testing guide.** Written after a fresh look at the research.
-- **`writing-for-agents`.** It is revised first, because every other skill is written to it.
 - **Install.** Skills install at the user level for now. The install guide should check that Orca's skills are present for each harness.

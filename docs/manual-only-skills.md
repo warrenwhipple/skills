@@ -1,36 +1,15 @@
-# Manual-only skills across harnesses
+# Manual-only skills
 
-As of July 16, 2026, a workflow can remain absent from ambient model context and load only when a human invokes it in Claude Code, Cursor, and Codex. These are the repository's current targets for manual-only workflows.
+Skills in this repo are open for agents to invoke by default, because an orchestrator tells workers and subagents which skills to use. A manual-only skill is one that should run only when the user asks for it by name.
 
-## Canonical skill
+How to decide, and the setting each harness needs, are in the `writing-for-agents` skill: see "Who can invoke it" in [`skills/writing-for-agents/references/skills.md`](../skills/writing-for-agents/references/skills.md). That file travels with the skill when it is installed elsewhere, so the instructions live there and are not repeated here.
 
-Keep the shared workflow in `skills/<name>/SKILL.md`. For a workflow that must be manual-only, add this frontmatter:
+## What this means for the repo
 
-```yaml
----
-name: my-workflow
-description: Run my manually selected workflow.
-disable-model-invocation: true
----
-```
+- `skills/<name>/SKILL.md` stays the one source for each skill.
+- `agents/openai.yaml` is allowed in a skill folder as the Codex setting. It is the one exception to the core skill layout.
+- `disable-model-invocation` is not part of the Agent Skills specification. Claude Code and Codex accept it. Stricter validators and the upload to claude.ai reject fields outside the specification, so a manual-only skill will need handling when cloud packaging is taken up.
+- After a harness upgrade, run each manual-only skill by name in that harness. Explicit invocation has broken in some Codex versions.
+- Cursor and OpenCode are not current targets. Cursor has honoured `disable-model-invocation` in the past; that was last checked in July 2026.
 
-Claude Code and Cursor honor `disable-model-invocation: true` and expose the skill through `/my-workflow` without advertising it to the model beforehand.
-
-Codex uses a sidecar instead. Add `skills/<name>/agents/openai.yaml`:
-
-```yaml
-policy:
-  allow_implicit_invocation: false
-```
-
-Invoke it with `$my-workflow` or select it through `/skills`. Prefer those structured invocation paths over mentioning the skill in prose. Some Codex versions have had bugs resolving explicit-only skills, so test this path when upgrading.
-
-## Repository implications
-
-- Continue treating `skills/<name>/SKILL.md` as the canonical workflow.
-- `disable-model-invocation` is harmless extension metadata outside the core Agent Skills fields.
-- Permit `agents/openai.yaml` as a Codex-specific exception to the otherwise core-only skill layout.
-- Verify manual invocation in each target harness after packaging or harness upgrades; plugin-delivered Cursor skills and some Codex versions have had explicit-invocation bugs.
-- Do not create an OpenCode command adapter for manual-only skills. OpenCode is undergoing changes and is not part of the repository's current central workflow; reconsider support when that changes.
-
-This guidance is condensed from harness research captured on July 16, 2026. Recheck vendor documentation before relying on it long-term because these controls are harness extensions rather than part of the core Agent Skills specification.
+Harness facts here were checked on 2026-11-29 against Claude Code 2.1.332 and Codex 0.172.0.
