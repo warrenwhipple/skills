@@ -41,7 +41,7 @@ A **guide** is a small skill that holds reference material several skills need. 
 
 Each guide is packaged as a skill because a skill can count only on its own folder and on other installed skills: someone may install the stack at the user level, on a machine without this repository. Reference material that one skill alone needs stays in that skill's `references/` folder. This is a first choice, to be looked at again if the guides are not being called when they should be.
 
-`tdd` and `implement-spec` are removed. `spec-review` becomes the inspection skill. `brew-upgrade`, `mirror-check` and `yt-md` stay in the repository and are not part of the stack.
+`implement-spec` is removed, and `flow-run` does its job. `spec-review` has become `inspection`. `tdd` is removed once the testing guide exists. `brew-upgrade`, `mirror-check` and `yt-md` stay in the repository and are not part of the stack.
 
 The skill names in the table are the current ones and are not settled. The vocabulary work is not constrained by them, and any skill may be renamed after it.
 

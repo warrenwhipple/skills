@@ -5,8 +5,8 @@ These skills are adapted from Matt Pocock's skills, https://github.com/mattpococ
 - `grill-flow`, from `grilling`
 - `to-spec`, from `to-spec`
 - `to-issues`, from `to-tickets`
-- `implement`, `implement-spec`, `tdd`, `retro`, `research`, `writing-for-agents`, and `pr`, from the skills of the same names
-- `spec-review`, from `code-review`
+- `implement`, `tdd`, `retro`, `research`, `writing-for-agents`, and `pr`, from the skills of the same names
+- `inspection`, from `code-review`
 - `docs/engineering-stack-setup.md`, from `setup-matt-pocock-skills`
 
 Part of `pr` comes, via Pocock, from Dex Horthy's `show-me` skill, https://github.com/humanlayer/skills, under the same MIT terms, Copyright (c) 2026 HumanLayer.

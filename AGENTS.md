@@ -8,13 +8,13 @@ This repository is the canonical home for Warren Whipple's personal agent skills
 - `brew-upgrade` — Review outdated Homebrew packages as a decision sheet, then run and verify only the approved upgrades.
 - `flow-run` — Carry one piece of coding work from request to an open pull request, calling the stack's other skills at each stage.
 - `grill-flow` — Grill the user about a plan in short rounds, with background research to keep them in flow.
-- `implement` — Build one spec or issue in the current session, test-first, then review and commit.
-- `implement-spec` — Build a whole spec from its issues in parallel on one integration branch.
+- `implement` — Build one piece of work from a spec, an issue or a plain request, with tests, and commit it.
+- `inspection` — Have a fresh agent review a change against what was asked, the repo's standards and correctness.
 - `mirror-check` — Check or create human-owned MIRROR files for drift and misunderstandings.
 - `pr` — Write a pull request body that shows the change, its evidence, and its merge danger.
 - `research` — Research a question in primary sources with a background agent and save cited notes.
 - `retro` — Run a retrospective on a coding session and suggest changes to the agent environment.
-- `spec-review` — Review a diff on two separate axes: repo standards and the originating spec or issue.
+- `review-loops-guide` — How to tell a review loop that improves a change from one that does not, and when to leave it.
 - `tdd` — Test-driven development at agreed seams, with rules for good tests and mocking.
 - `to-issues` — Break a spec, plan, or conversation into tracer-bullet issues with blocking edges, then publish them after approval.
 - `to-spec` — Turn a settled conversation into a spec and publish it to the issue tracker.
