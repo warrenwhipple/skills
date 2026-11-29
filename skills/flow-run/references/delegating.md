@@ -25,12 +25,12 @@ Starting points, to depart from when the work calls for it:
 
 A departure the user would want to know about gets a trail marker.
 
-Model names, checked 2026-11-29. They go stale; correct this table when they do. Where a cell is not yet set, leave the harness's default in place.
+Model names, checked 2026-11-29. They go stale; correct this table when they do.
 
 | | Everyday | Lighter | Top |
 |---|---|---|---|
 | Claude Code | Opus | Sonnet | Fable |
-| Codex | the user's configured default | not yet set | not yet set |
+| Codex | Sol | Terra | Astra |
 
 ## What a brief carries
 
