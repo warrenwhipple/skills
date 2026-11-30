@@ -6,6 +6,8 @@ The agent leading the run is the **orchestrator**. It can hand work to a **worke
 
 When Orca workers are used, Orca's `orchestration` skill governs the commands. This file governs what goes through them.
 
+Orca starts workers only in repositories it knows. A repository the run has just created is not one of them, so add it before starting the first worker in it: `orca repo add --path <path>`. Check `orca repo --help` if the command has changed.
+
 Delegate long work in a hands-on run too. The orchestrator then stays quick to answer the user while the work goes on in the background.
 
 ## How the work is run
