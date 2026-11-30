@@ -65,6 +65,26 @@ If an `## Agent skills` section already exists, update it in place rather than a
 
 Keep it short: this section loads into every agent session in the project. For GitHub, also copy the [GitHub](#github-issues) reference below into `docs/agents/issue-tracker.md`, since agents get its blocking and sub-issue commands wrong without it. When labels are chosen on GitHub, create any the repo lacks with `gh label create`.
 
+## 6. Let sessions read the folders that briefs point to
+
+A run is often started by a brief that points to a file outside the folder its session runs in, such as a design note in the user's notes repository. The harness then stops and asks for permission to read it. In an autonomous run nobody is there to answer, and the run waits at the prompt until the user happens to look.
+
+Ask the user which folders their briefs point to, and give sessions read access to them ahead of time. Do this for each folder where runs are commonly started, including a parent folder that holds several repositories.
+
+Grant read access only. A run that needs to write there will ask, and the user can widen the access if that proves a nuisance.
+
+In Claude Code this is an allow rule in the starting folder's `.claude/settings.json`, or in `~/.claude/settings.json` to cover every session on the machine. Here `~/notes` stands for the folder to be read:
+
+```json
+{
+  "permissions": {
+    "allow": ["Read(~/notes/**)"]
+  }
+}
+```
+
+For another harness, check its documentation for the matching setting.
+
 ## Tracker reference
 
 ### Linear
