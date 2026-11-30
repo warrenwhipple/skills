@@ -20,7 +20,18 @@ Each stage names its skill. If that skill is not installed, do the stage by your
    - **Spec and issues:** the work will not fit one agent's context, so it gets a spec and is split into issues.
 
    In an autonomous run, when unsure between two, take the heavier.
-5. **Tell the user in one line** the kind of run and the planning choice, in those words, so they can override either. Then create the run's branch and go on without waiting for a reply.
+5. **Tell the user in one line** the kind of run and the planning choice, in those words, so they can override either. Then create the run's branch and go on without waiting for a reply. If the repository does not exist yet, read the next section first.
+
+### When the run creates its repository
+
+Some runs start before the repository exists, from a parent folder or from another repository. Set the new one up before the run's branch.
+
+- **Put it where the user or the starting folder's instructions say.** Otherwise put it beside the other repositories you can see from the starting folder, and say where in your one-line notice. If the starting folder is itself a repository, leave that repository's files and history unchanged.
+- **The run lives in the new repository.** Its branch, `TRAIL.md` and `.flow-run/` go there, and every command for the run is run from there. Nothing of the run goes in the folder the session started in.
+- **Give the main branch a first commit.** A pull request needs a base to open against. Commit something small to the main branch, such as a README of a few lines, then create the run's branch from it. The work itself goes on the run's branch.
+- **Creating the repository on the hosting service waits for the user's permission,** as `autonomy-guide` says. If the user granted it, create it as they named it, and push the main branch before the run's branch. Where they left the name or the visibility open, name it after the project, make it private, and leave a trail marker. If they did not, build and commit locally, and report that the repository and the pull request are waiting for them.
+
+A repository with only that first commit still counts as empty for the rules in this skill.
 
 ## Stages
 
