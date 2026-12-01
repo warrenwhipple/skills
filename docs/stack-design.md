@@ -10,8 +10,8 @@ Terms follow [`GLOSSARY.md`](../GLOSSARY.md). Skill names here are working ones.
 
 ## Goals
 
-- Warren can hand off a task and walk away, or stay involved, and can change his mind mid-run.
-- His attention is the scarce resource. The stack spends agent effort to save it.
+- The user can hand off a task and walk away, or stay involved, and can change their mind mid-run.
+- The user's attention is the scarce resource. The stack spends agent effort to save it.
 - The stack is small enough to audit by reading it.
 - Skills give reasons and leave judgment to the agent. They state a hard rule only where reasons alone are known to fail.
 
@@ -91,7 +91,7 @@ The rule about irreversible actions holds in both kinds of run.
 
 ### Orchestrators and workers
 
-This part is provisional. Warren does not yet have a settled view of how questions should move between a user, an orchestrator and its workers. Retros review it.
+This part is provisional. The author does not yet have a settled view of how questions should move between a user, an orchestrator and its workers. Retros review it.
 
 **Autonomous or hands-on belongs to the run. Workers are always autonomous.** A worker makes the decisions it can back out of and records them. It asks only when it is blocked or the next step is irreversible. Reason: a worker that asks at every decision turns the run into chatter between agents.
 

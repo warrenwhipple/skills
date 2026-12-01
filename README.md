@@ -2,11 +2,13 @@
 
 Personal agent skills with one canonical copy per skill under `skills/`.
 
+Most of them form the flow stack: `flow-run` and the skills it calls, which carry one piece of coding work from a request to an open pull request. The skills are young and lightly tested in real runs. Running work in separate worker agents leans on the Orca app and its `orchestration` and `orca-cli` skills, which are not included here.
+
 ## Install
 
 Install skills per project repo or at the user level. [docs/installing-skills.md](docs/installing-skills.md) is a short guide to hand to an agent or follow by hand.
 
-From GitHub, without a local checkout:
+From GitHub, without a local checkout, using the third-party `skills` npm tool (copying the folders by hand, as the guide describes, avoids it):
 
 ```sh
 npx skills add warrenwhipple/skills --skill yt-md
