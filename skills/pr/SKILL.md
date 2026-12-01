@@ -67,4 +67,4 @@ List findings from review that are still open, each with the reason it was left.
 
 ## Opening it
 
-If you were asked to open the pull request as well as write it, push the branch and open it against the base branch the user or brief named, or the repository's default. Merging is the user's step.
+If you were asked to open the pull request as well as write it, push the branch and open it against the base branch the user or brief named, or the repository's default. The `autonomy-guide` skill says who merges. Without it: the user does.

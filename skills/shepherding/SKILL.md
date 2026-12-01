@@ -7,7 +7,7 @@ description: Look after an open pull request until it is ready for the user to m
 
 Shepherding is looking after an open pull request until it is ready for the user. The user's attention is the scarce thing, so the aim is that when they open the pull request, nothing is left for them but the decision to merge.
 
-This skill gives the aims and the known traps. How you get there is yours to judge. Merging is the user's step, always.
+This skill gives the aims and the known traps. How you get there is yours to judge. The `autonomy-guide` skill says who merges. Without it: the user does.
 
 Use the `review-loops-guide` skill throughout. Without it: each finding is a claim to check against the code, and you leave a loop when rounds stop making the change better.
 
@@ -55,5 +55,7 @@ Bots often raise new small points after each push. That is the repetition the `r
 The pull request is ready when the checks pass, each comment is fixed or answered, and what is still open is listed in the pull request body. Update the body so it matches the final change.
 
 Report to the user: the link, that it is ready, the state of the checks, and what is open. Say "ready for you to look at". Whether it is safe to merge is their call.
+
+Where `autonomy-guide` has the run go on to merge, merge the way the repository's instructions say once the pull request is ready, and report that it is merged.
 
 If you cannot get it ready, because a check keeps failing or a comment needs the user, stop and report that with what you tried.

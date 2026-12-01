@@ -50,6 +50,8 @@ Leave out what the repository's own instruction files already say; the agent rea
 
 End your turn only when something is watching the work in flight, or nothing is in flight. Without a watch, a worker finishes or stalls and nobody notices until the user asks.
 
+When you read another session's terminal with `orca terminal read`, do not weigh the `draft` field as what the user intends. It may be the harness's suggested next prompt, or a thought the user chose not to send.
+
 ## When a worker asks a question
 
 A worker or subagent asks only when it is blocked or its next step waits for the user. Handle the question in one of three ways:

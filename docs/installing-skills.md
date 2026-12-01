@@ -13,6 +13,7 @@ Avoid installing the same skill at both levels on one machine; the copies drift 
 
 - List the target skills folder and the harness's skills folder. Note which are real folders and which are links.
 - If a skill of the same name is already there, compare it with this repo's copy (step 4) before replacing it. It may hold local edits worth keeping; ask the user.
+- List the installed skills this repo does not have. Some are from an older version of this repo, which its git history shows, and some come from elsewhere. Say which you would remove and why, and remove only the ones the user confirms.
 - Never replace a folder or link you did not expect to find.
 
 ## 3. Copy and link
