@@ -21,6 +21,7 @@ Look for a change to the existing code that would make the new work easier, and 
 - Each slice fits in one agent's context.
 - Choose fewer, meaningful slices over many tiny ones. If the whole change fits in one agent's context, say so and do not split.
 - Give each slice the issues that block it. A slice with none can start at once.
+- Cut for what can be shown working, not for what can be built at the same time. A chain of issues built one after another is fine: agents finish in hours, and nobody is staffing a team. Cut for parallel work when the user asks for speed.
 
 **A change that cannot be sliced.** Some mechanical changes, such as renaming a column or retyping a shared symbol, break every caller at once, so no slice of them works alone. Sequence these in three stages. First add the new form beside the old, so nothing breaks. Then move callers over in batches, one issue per batch, each blocked by the first. Last, remove the old form, in an issue blocked by every batch.
 

@@ -65,7 +65,7 @@ Use the `review-loops-guide` skill to decide when to stop going round. Without i
 - The body states the verification level reached. Use the `human-attention-guide` skill for its layout.
 - Copy the trail into the body, in one collapsed section below the summary. Remove `TRAIL.md` and the `.flow-run/` folder in the same commit, so they do not reach the main branch. Markers after this point go into the pull request body.
 
-**Shepherding.** Use the `shepherding` skill. The outcome: the pull request's checks pass, review comments are answered, and it is ready for the user. Only the user merges.
+**Shepherding.** Use the `shepherding` skill. The outcome: the pull request's checks pass, review comments are answered, and it is ready for the user. `autonomy-guide` says who merges.
 
 ## The trail
 

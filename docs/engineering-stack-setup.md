@@ -61,6 +61,10 @@ If an `## Agent skills` section already exists, update it in place rather than a
 ### Specs
 
 [Where specs live: in the tracker as an issue, or as files under <folder>].
+
+### How far agents go
+
+[Who merges, what a merge deploys to, and any step here that waits for the user].
 ```
 
 Keep it short: this section loads into every agent session in the project. For GitHub, also copy the [GitHub](#github-issues) reference below into `docs/agents/issue-tracker.md`, since agents get its blocking and sub-issue commands wrong without it. When labels are chosen on GitHub, create any the repo lacks with `gh label create`.
