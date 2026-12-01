@@ -39,4 +39,4 @@ No output means the copy is current. To update, repeat step 3 for that skill.
 
 ## Without a local checkout
 
-`npx skills add warrenwhipple/skills --skill <name>` installs from GitHub.
+`npx skills add warrenwhipple/skills --skill <name>` installs from GitHub. It runs `skills`, a third-party npm tool; the folder copy in step 3 avoids it.
