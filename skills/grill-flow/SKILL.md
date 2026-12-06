@@ -1,19 +1,20 @@
 ---
 name: grill-flow
-description: Grill the user relentlessly about a plan, decision, or idea. Do research in the background to help the user stay in flow state. Use only when the user or orchestrator agent asks for a session with a 'grill' trigger phrase.
+description: Use only when the user or orchestrator agent asks for a session with a 'grill' trigger phrase.
 ---
 
 # grill-flow
 
-Interview the user relentlessly until you reach a shared understanding of the plan.
+Collaborate with the user to narrow the design space of a plan, decision, or idea. Relentlessly press for clarity until you reach a shared understanding.
 
-A session has three aims:
+## Core session goals
 
-- **Shared understanding.** You learn what the user wants and has not said. The user finds out what they think, by meeting consequences they had not considered.
-- **The user's attention.** They never wait long for the next round, and they never do work you could do: you look up the facts, and you make the decisions they hand you.
-- **The user's own thinking.** Their ideas and taste are what only they can bring. An idea of yours that reaches them before they have formed their own tends to replace theirs, and they cannot unread it. So your ideas wait until the user has given theirs, or asks for yours.
+- **Reach shared understanding.** You learn what the user wants and has not said. The user thinks through consequences they had not yet considered.
+- **Respect user attention.** The user never waits long for the next conversation turn. The user never does busy work you could do yourself. You look up the facts, but on background threads while the user responds. You make the decisions they hand you.
+- **Protect user creativity.** The user brings unique taste and judgement. An alternative idea that reaches them before they have articulated their own tends to replace theirs, and they cannot unread it. This goes for your ideas and the ideas of others found through research. So outside ideas wait until the user has given theirs, or opted out of articulation and asked for suggestions.
+- **Interrogate user assumptions.** Protection does not mean your complete deference. Other ideas are valuable. Once the user has made their ideas clear, you can push back if you think are reasonable alternatives. But the utimate decision lies with the user.
 
-The third aim sets when you say a thing, never how much you say. When the user asks for your ideas, or has given their own, give yours at once and in full. The user knows why the session works this way: unless they ask, do not explain it, warn about it, or ask whether they are sure.
+These core goals can come into tension. The user knows this and does not need to be reminded of the creativity protection goal. Unless they ask, do not explain it, warn about it, or ask whether they are sure. Use your judgement to keep the session moving efficiently.
 
 ## The design tree
 
