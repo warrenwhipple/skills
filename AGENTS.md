@@ -9,7 +9,7 @@ The flow stack is the coding skills: `flow-run` and the skills and guides it cal
 - `autonomy-guide` — When to decide alone, when to ask, and which steps wait for the user's permission.
 - `brew-upgrade` — Review outdated Homebrew packages as a decision sheet, then run and verify only the approved upgrades.
 - `flow-run` — Carry one piece of coding work from request to an open pull request, calling the stack's other skills at each stage.
-- `grill-flow` — Grill the user about a plan in short rounds, with background research to keep them in flow.
+- `grill-flow` — Grill the user about a plan in short rounds that let them think before the agent suggests, with background research to keep them in flow.
 - `human-attention-guide` — How to lay out text a person reads: a short summary on top, the detail folded away below.
 - `implement` — Build one piece of work from a spec, an issue or a plain request, with tests, and commit it.
 - `inspection` — Have a fresh agent review a change against what was asked, the repo's standards and correctness.
